@@ -4,6 +4,7 @@ import { Icon } from './components/ui/Icon';
 
 const Home = lazy(() => import('./pages/Home'));
 const SkillDetail = lazy(() => import('./pages/SkillDetail'));
+const Manage = lazy(() => import('./pages/Manage'));
 
 function App(): React.ReactElement {
   const logoSrc = `${import.meta.env.BASE_URL}Antigravity-Skills-logo.png`;
@@ -24,7 +25,14 @@ function App(): React.ReactElement {
               </span>
             </Link>
 
-            <nav className="flex items-center">
+            <nav className="flex items-center gap-2">
+              <Link
+                to="/manage"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--stroke-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] shadow-[var(--shadow-soft)] transition-all duration-[var(--motion-fast)] ease-[var(--motion-ease)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] hover:shadow-[var(--shadow-medium)]"
+              >
+                <Icon name="fileCode" size={18} weight="duotone" className="opacity-85" />
+                Management
+              </Link>
               <a
                 href="https://github.com/sickn33/antigravity-awesome-skills"
                 target="_blank"
@@ -50,6 +58,7 @@ function App(): React.ReactElement {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/skill/:id" element={<SkillDetail />} />
+                <Route path="/manage" element={<Manage />} />
               </Routes>
             </Suspense>
           </div>
